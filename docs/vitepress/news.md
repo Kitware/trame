@@ -1,3 +1,23 @@
+## November 26, 2026
+
+[trame-server 4.1.3](https://github.com/Kitware/trame-server/releases/tag/v4.1.3) adds an `--authKey auto` option. With it, the server generates a random secret each time it starts, which keeps other web pages from driving your app instead of relying on the well-known default key. The secret is added to the URLs printed at startup (`?secret=...`) and to the browser or desktop window that trame opens. The server also sets an HttpOnly cookie, so reloading the page or opening a new tab keeps working. Use `--hide-secret` to keep the secret out of the console output and logs.
+
+```bash
+python app.py --server --authKey auto
+```
+
+## November 12, 2026
+
+[trame-rca 2.12.0](https://github.com/Kitware/trame-rca) can now display VTK rendering in [Electron](https://www.electronjs.org/) desktop applications through **native shared textures**. VTK renders into a GPU texture that Electron shows as is, without image encoding or copying to the CPU. This works on macOS (IOSurface), Windows (D3D11) and Linux under Wayland (dma-buf). The Electron side comes as the [`@kitware/trame-rca-electron`](https://www.npmjs.com/package/@kitware/trame-rca-electron) npm package. To get started, see the [examples](https://github.com/Kitware/trame-rca/tree/master/examples/06_electron_apps).
+
+```python
+import trame_rca.electron.vtk  # before creating any VTK render window
+from trame.widgets import rca
+
+view = rca.RemoteControlledArea(display="shared-texture")
+view_handler = view.create_electron_handler(render_window)
+```
+
 ## November 1, 2026
 
 Explore new open-source medical visualization workflows connecting Trame with Girder:
